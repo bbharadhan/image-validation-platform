@@ -1,0 +1,293 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f7fb;
+  color: #182230;
+  font-family: Inter, system-ui, Arial, sans-serif;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.app {
+  max-width: 1200px;
+  margin: auto;
+  padding: 28px 24px 48px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.topbar h1,
+.topbar p,
+.upload-panel h2,
+.upload-panel p {
+  margin: 0;
+}
+
+.topbar h1 {
+  font-size: 24px;
+}
+
+.topbar p,
+.upload-panel p {
+  color: #64748b;
+  margin-top: 6px;
+}
+
+.brand-icon,
+.upload-icon {
+  display: grid;
+  place-items: center;
+  background: #e6edff;
+  color: #315eea;
+  border-radius: 12px;
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+}
+
+.upload-panel,
+.panel {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.upload-panel {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  border-style: dashed;
+  border-width: 2px;
+}
+
+.upload-icon {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 16px;
+}
+
+.upload-panel h2 {
+  font-size: 20px;
+}
+
+.upload-panel .hint {
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.primary-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 9px;
+  background: #315eea;
+  color: white;
+  padding: 12px 20px;
+  font-weight: 600;
+}
+
+.primary-button:hover {
+  background: #244bc2;
+}
+
+.feedback {
+  margin-top: 14px !important;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.summary > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.summary strong {
+  margin-left: auto;
+  font-size: 24px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  margin: 0;
+}
+
+.good {
+  color: #16834a;
+}
+
+.bad {
+  color: #d13e45;
+}
+
+.count {
+  background: #f1f5f9;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.image-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.preview,
+.no-preview {
+  width: 100%;
+  height: 170px;
+  object-fit: contain;
+  background: #f8fafc;
+}
+
+.no-preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.image-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+}
+
+.image-info strong {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.status {
+  font-size: 11px;
+  font-weight: 700;
+  align-self: flex-start;
+}
+
+.image-info small {
+  color: #64748b;
+}
+
+.reasons {
+  margin: 0;
+  padding-left: 18px;
+  color: #bd343a;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.remove-button {
+  align-self: flex-start;
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.remove-button:hover {
+  color: #bd343a;
+}
+
+.empty {
+  text-align: center;
+  color: #94a3b8;
+  padding: 28px 0;
+}
+
+.empty p {
+  margin-bottom: 0;
+}
+
+footer {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 12px;
+  padding: 12px;
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 18px 12px 32px;
+  }
+
+  .upload-panel,
+  .panel {
+    padding: 18px;
+  }
+
+  .summary {
+    gap: 8px;
+  }
+
+  .summary > div {
+    padding: 12px;
+    gap: 6px;
+  }
+
+  .image-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .preview,
+  .no-preview {
+    height: 125px;
+  }
+}

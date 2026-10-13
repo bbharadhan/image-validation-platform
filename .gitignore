@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables and secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# Build output
+frontend/dist/
+coverage/
+
+# Uploaded files — keep the folder, not its contents
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# AI coding assistant metadata
+backend/.agents/
+backend/.claude/
+backend/.cursor/
+backend/.devin/
+
+# Logs
+*.log
+
+# OS / editor
+.DS_Store
+.vscode/

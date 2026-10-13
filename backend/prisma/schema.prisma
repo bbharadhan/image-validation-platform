@@ -1,0 +1,33 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ImageStatus {
+  ACCEPTED
+  REJECTED
+}
+
+model Image {
+  id             String      @id @default(uuid())
+  originalName   String
+  storedName     String?
+  mimeType       String
+  sizeBytes      Int
+  width          Int?
+  height         Int?
+  status         ImageStatus
+  rejectionReasons String[]  @default([])
+  sha256         String
+  blurScore      Float?
+  faceCount      Int?
+  createdAt      DateTime    @default(now())
+
+  @@index([status, createdAt])
+  @@index([sha256])
+}
