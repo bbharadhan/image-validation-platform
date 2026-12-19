@@ -4,7 +4,7 @@ import axios from "axios";
 import { Upload, CheckCircle2, XCircle, Image as ImageIcon } from "lucide-react";
 import "./App.css";
 
-const API = "http://localhost:5000/api";
+const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 const ALLOWED = new Set(["jpg", "jpeg", "png", "heic", "heif"]);
 
 function getExtension(name) {
