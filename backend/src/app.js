@@ -1,14 +1,24 @@
-
 require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
 const imagesRouter = require("./routes/images");
 const prisma = require("./db");
-
 const app = express();
 
-app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:5174",
+];
+
+app.use(
+  cors({
+    origin: allowedOrigins,
+    methods: ["GET", "POST", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
+
 app.use(express.json({ limit: "100kb" }));
 
 app.get("/api/health", (req, res) => {
@@ -18,11 +28,13 @@ app.get("/api/health", (req, res) => {
 app.use("/api/images", imagesRouter);
 
 app.use((err, req, res, next) => {
-  console.error(err.message);
+  console.error("API Error:", err);
 
   if (res.headersSent) return next(err);
 
-  res.status(500).json({ error: "An unexpected server error occurred." });
+  res.status(err.status || 500).json({
+    error: err.message || "An unexpected server error occurred.",
+  });
 });
 
 const port = Number(process.env.PORT) || 5000;
